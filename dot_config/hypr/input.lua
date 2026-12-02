@@ -56,3 +56,15 @@
 -- Enable touchpad gestures for moving focus (helpful on scrolling layout).
 -- hl.gesture({ fingers = 3, direction = "left", action = function() hl.dispatch(hl.dsp.focus({ direction = "l" })) end })
 -- hl.gesture({ fingers = 3, direction = "right", action = function() hl.dispatch(hl.dsp.focus({ direction = "r" })) end })
+
+-- Keep the pointer visible on resume (Intel i915 / Kaby Lake).
+-- On this GPU the DRM cursor plane is left unarmed after suspend/resume and
+-- idle DPMS wake, so the pointer is not drawn until it is physically moved.
+-- Forcing software cursors and not hiding the cursor on key press makes it
+-- appear immediately. Same rationale as Omarchy's nouveau cursor workaround.
+hl.config({
+  cursor = {
+    no_hardware_cursors = 1,
+    hide_on_key_press = false,
+  },
+})

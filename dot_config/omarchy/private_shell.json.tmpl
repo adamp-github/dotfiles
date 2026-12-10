@@ -1,39 +1,27 @@
 {{- $p := get .profiles .profile -}}
 {{- if not $p }}{{ fail (printf "unknown profile %q; add it to .chezmoidata/profiles.yaml" .profile) }}{{ end -}}
 {
-  "version": 1,
-  "idle": {
-    "screensaver": 150,
-    "lock": 300
-  },
   "bar": {
-    "position": "top",
     "background": "opaque",
     "layout": {
-      "left": [
+      "center": [
         {
-          "id": "omarchy.menu"
-        },
-        {
-          "id": "omarchy.workspaces"
+          "format": "dddd h:mm AP",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "verticalFormat": "HH\n—\nmm"
         }
       ],
       "centerBegin": [
         {
-          "id": "omarchy.indicators"
-        }
-      ],
-      "center": [
+          "id": "omarchy.weather"
+        },
         {
-          "id": "omarchy.clock",
-          "format": "dddd HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "verticalFormat": "HH\n—\nmm"
+          "id": "omarchy.indicators"
         }
       ],
       "centerEnd": [
         {
-          "id": "omarchy.elsewhen",
           "cities": [
             {
               "name": "London",
@@ -55,10 +43,8 @@
               "name": "New York",
               "zone": "America/New_York"
             }
-          ]
-        },
-        {
-          "id": "omarchy.weather"
+          ],
+          "id": "omarchy.elsewhen"
         },
         {
           "id": "omarchy.microphone"
@@ -70,9 +56,20 @@
           "id": "omarchy.system-update"
         }
       ],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "omarchy.workspaces"
+        }
+      ],
       "right": [
         {
           "id": "omarchy.tray"
+        },
+        {
+          "id": "netmojo.omdrop"
         },
         {
           "id": "nosignal.gliff-manager"
@@ -107,10 +104,10 @@
           "id": "superwhisper.panel"
         }
       ]
-    }
+    },
+    "position": "top"
   },
   "dock": {
-    "position": "bottom",
     "pinned": [
       "org.gnome.Nautilus",
       "chromium",
@@ -119,7 +116,13 @@
       "omawrite",
       "X",
       "YouTube"
-    ]
+    ],
+    "position": "top"
   },
-  "plugins": []
+  "idle": {
+    "lock": 300,
+    "screensaver": 150
+  },
+  "plugins": [],
+  "version": 1
 }

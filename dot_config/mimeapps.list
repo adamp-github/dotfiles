@@ -1,4 +1,3 @@
-
 [Default Applications]
 text/html=librewolf.desktop
 x-scheme-handler/http=librewolf.desktop
@@ -7,3 +6,18 @@ x-scheme-handler/about=chromium.desktop
 x-scheme-handler/unknown=chromium.desktop
 x-scheme-handler/mailto=HEY.desktop
 x-scheme-handler/superwhisper=superwhisper-url.desktop
+application/x-mswinurl=netmojo.omdrop-links.desktop
+application/x-webloc=netmojo.omdrop-links.desktop
+x-scheme-handler/chrome=librewolf.desktop
+application/x-extension-htm=librewolf.desktop
+application/x-extension-html=librewolf.desktop
+application/x-extension-shtml=librewolf.desktop
+application/xhtml+xml=librewolf.desktop
+application/x-extension-xhtml=librewolf.desktop
+application/x-extension-xht=librewolf.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+
+[Added Associations]
+x-scheme-handler/http=librewolf.desktop;
+x-scheme-handler/https=librewolf.desktop;
+x-scheme-handler/chrome=librewolf.desktop;

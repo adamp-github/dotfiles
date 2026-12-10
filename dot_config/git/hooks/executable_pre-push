@@ -2,14 +2,14 @@
 # Global pre-push hook, enabled with core.hooksPath = ~/.config/git/hooks.
 #
 # 1. runs the repository's own pre-push hook
-# 2. scans the whole working tree with semgrep and the whole history with gitleaks,
-#    catching anything that was committed with --no-verify or before the hooks
-#    were installed
+# 2. scans the whole working tree with semgrep and snyk, and the whole history
+#    with gitleaks, catching anything that was committed with --no-verify or
+#    before the hooks were installed
 #
 # Bypasses:
 #   git push --no-verify       skip every hook
 #   SKIP_SAST=1 git push ...   skip the scans
-#   SKIP_GITLEAKS=1 / SKIP_SEMGREP=1 to skip a single scanner
+#   SKIP_GITLEAKS=1 / SKIP_SEMGREP=1 / SKIP_SNYK=1 to skip a single scanner
 
 set -uo pipefail
 
@@ -63,6 +63,25 @@ if [[ ${SKIP_SEMGREP:-0} != 1 ]]; then
     esac
   else
     note "semgrep not installed, skipping SAST"
+  fi
+fi
+
+if [[ ${SKIP_SNYK:-0} != 1 ]]; then
+  # Snyk Code (SAST) over the whole working tree. Exit codes: 0 = clean,
+  # 1 = issues found, 2 = error (e.g. not authenticated / offline), 3 = no
+  # supported files. Treat error as non-blocking so a missing token or dropped
+  # network cannot wedge every push; real findings (1) still block.
+  if command -v snyk >/dev/null && snyk version >/dev/null 2>&1; then
+    snyk code test --severity-threshold=medium .
+    rc=$?
+    case $rc in
+      0 | 3) ;;
+      1) note "snyk code reported issues in the repository"; status=1 ;;
+      2) note "snyk could not run (needs 'snyk auth' or network); skipping" ;;
+      *) note "snyk exited $rc, skipping" ;;
+    esac
+  else
+    note "snyk not available, skipping SAST"
   fi
 fi
 

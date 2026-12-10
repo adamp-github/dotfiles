@@ -26,6 +26,10 @@ sudo systemctl enable --now tailscaled.service
 omarchy pkg add gitleaks shellcheck uv
 # semgrep is not packaged for Arch, so install the official PyPI build with uv
 command -v semgrep >/dev/null || uv tool install semgrep
+# snyk (SAST) is AUR-only. Authentication is left to the user: `snyk auth`
+# opens a browser, which would block chezmoi apply. Until then the hooks treat
+# snyk's "not authenticated" exit as non-blocking.
+omarchy pkg aur add snyk
 
 # Custom web apps. The third argument is the icon; an empty string means
 # "fetch the site's icon", and it keeps the command from dropping into

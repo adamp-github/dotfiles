@@ -2,13 +2,13 @@
 # Global pre-commit hook, enabled with core.hooksPath = ~/.config/git/hooks.
 #
 # 1. runs the repository's own pre-commit hook (hidden while core.hooksPath is set)
-# 2. scans the staged changes with gitleaks, shellcheck and semgrep
+# 2. scans the staged changes with gitleaks, shellcheck, semgrep and snyk
 #
 # Bypasses:
 #   git commit --no-verify      skip every hook
-#   SKIP_SAST=1 git commit ...  skip gitleaks, shellcheck and semgrep
+#   SKIP_SAST=1 git commit ...  skip gitleaks, shellcheck, semgrep and snyk
 #   SKIP_GITLEAKS=1 ...         skip a single scanner
-#                               (also SKIP_SHELLCHECK, SKIP_SEMGREP)
+#                               (also SKIP_SHELLCHECK, SKIP_SEMGREP, SKIP_SNYK)
 
 set -uo pipefail
 
@@ -91,6 +91,26 @@ if [[ ${SKIP_SEMGREP:-0} != 1 ]] && ((${#staged[@]})); then
     esac
   else
     note "semgrep not installed, skipping SAST"
+  fi
+fi
+
+if [[ ${SKIP_SNYK:-0} != 1 ]] && ((${#staged[@]})); then
+  # Snyk Code (SAST). It scans the working tree, not the index, so it sees the
+  # staged content as long as it is on disk. Running it from the repo root lets
+  # Snyk pick up the project context; findings still reflect the staged files.
+  # Exit codes: 0 = clean, 1 = issues found, 2 = error, 3 = no supported files.
+  if command -v snyk >/dev/null && snyk version >/dev/null 2>&1; then
+    repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || repo_root=.
+    snyk code test --severity-threshold=medium "$repo_root"
+    rc=$?
+    case $rc in
+      0 | 3) ;;
+      1) note "snyk code found issues in the working tree"; status=1 ;;
+      2) note "snyk could not run (needs 'snyk auth' or network); skipping" ;;
+      *) note "snyk exited $rc, skipping" ;;
+    esac
+  else
+    note "snyk not available, skipping SAST"
   fi
 fi
 

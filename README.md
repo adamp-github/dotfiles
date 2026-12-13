@@ -26,7 +26,7 @@ override, run `chezmoi edit-config` and change `profile`.
 - `dot_config/git/config.tmpl` - git identity and credential helper from the profile.
 - `dot_config/git/hooks/` - global SAST hooks, wired up by `core.hooksPath`.
 - `dot_config/hypr/monitors.lua.tmpl` - uses the profile's GDK scale.
-- `dot_config/omarchy/shell.json.tmpl` - bar layout, power widget only on the laptop.
+- `dot_config/omarchy/private_shell.json.tmpl` - bar layout, power widget only on the laptop.
 
 ## Editing
 

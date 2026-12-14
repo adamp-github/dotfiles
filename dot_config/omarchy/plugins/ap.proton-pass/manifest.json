@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "ap.proton-pass",
+  "name": "Proton Pass",
+  "version": "1.0.0",
+  "author": "ap",
+  "description": "Opens Proton Pass from the bar, or focuses it if it is already open",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Proton Pass",
+    "description": "Opens Proton Pass from the bar, or focuses it if it is already open",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

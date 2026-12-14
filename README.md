@@ -21,12 +21,14 @@ override, run `chezmoi edit-config` and change `profile`.
 
 - `.chezmoi.toml.tmpl` - picks the profile from `.chezmoi.hostname`, at `chezmoi init` time only.
 - `.chezmoidata/profiles.yaml` - all per-machine values (git identity, scale, package flags, bar widgets).
-- `.chezmoiignore` - keeps Linux-only files off non-Linux machines; keeps the README out of `$HOME`.
+- `.chezmoiignore` - keeps Linux-only files off non-Linux machines; keeps the README and `docs/` out of `$HOME`.
 - `.chezmoiscripts/run_onchange_install-packages.sh.tmpl` - package list; profile-gated blocks.
 - `dot_config/git/config.tmpl` - git identity and credential helper from the profile.
 - `dot_config/git/hooks/` - global SAST hooks, wired up by `core.hooksPath`.
 - `dot_config/hypr/monitors.lua.tmpl` - uses the profile's GDK scale.
 - `dot_config/omarchy/private_shell.json.tmpl` - bar layout, power widget only on the laptop.
+- `dot_config/omarchy/plugins/ap.proton-pass/` - custom bar-widget plugin that opens/focuses the Proton Pass app.
+- `docs/` - machine-agnostic runbooks kept in the repo but not applied. `docs/proton-pass-ssh-agent-setup.md` is the interactive guide for wiring `ssh` to the Proton Pass CLI SSH agent.
 
 ## Editing
 

@@ -1,0 +1,4 @@
+{
+  "tooltip": "Proton Pass",
+  "missing": "Proton Pass is not installed. Install it with: yay -S proton-pass-bin"
+}

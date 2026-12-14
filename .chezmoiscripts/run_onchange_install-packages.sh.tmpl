@@ -31,6 +31,14 @@ command -v semgrep >/dev/null || uv tool install semgrep
 # snyk's "not authenticated" exit as non-blocking.
 omarchy pkg aur add snyk
 
+# Proton Pass: the desktop app (proton-pass-bin) backs the bar button, and the
+# CLI (proton-pass-cli-bin) provides the SSH agent. Both repackage Proton's
+# prebuilt releases; the source-built AUR packages are avoided (the CLI's built
+# fine but proton-pass fails on a pnpm workspace error). The SSH-agent wiring
+# itself is interactive (browser login, key passphrases) and is NOT done here;
+# follow docs/proton-pass-ssh-agent-setup.md per machine.
+omarchy pkg aur add proton-pass-bin proton-pass-cli-bin
+
 # Custom web apps. The third argument is the icon; an empty string means
 # "fetch the site's icon", and it keeps the command from dropping into
 # interactive prompts when run from chezmoi.

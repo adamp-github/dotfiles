@@ -11,8 +11,8 @@ state, not tracked). Every per-machine fact lives in `.chezmoidata/profiles.yaml
 
 | profile | hostname | notes |
 | --- | --- | --- |
-| `personal-desktop` | `5800x` | 24" screen, `GDK_SCALE=1`, Plex, no bar power widget |
-| `personal-laptop` | `dl7390` | 14" screen, `GDK_SCALE=2`, Plex, bar power/battery widget |
+| `personal-desktop` | `5800x` | 24" screen, monitor scale `auto`, Plex, no bar power widget |
+| `personal-laptop` | `dl7390` | 14" screen, monitor scale `1.25`, Plex, bar power/battery widget |
 
 Unknown hosts fall back to `personal-laptop` (it installs the least). To
 override, run `chezmoi edit-config` and change `profile`.
@@ -25,7 +25,7 @@ override, run `chezmoi edit-config` and change `profile`.
 - `.chezmoiscripts/run_onchange_install-packages.sh.tmpl` - package list; profile-gated blocks.
 - `dot_config/git/config.tmpl` - git identity and credential helper from the profile.
 - `dot_config/git/hooks/` - global SAST hooks, wired up by `core.hooksPath`.
-- `dot_config/hypr/monitors.lua.tmpl` - uses the profile's GDK scale.
+- `dot_config/hypr/monitors.lua.tmpl` - uses the profile's Hyprland monitor scale (GDK_SCALE left to Omarchy).
 - `dot_config/omarchy/private_shell.json.tmpl` - bar layout, power widget only on the laptop.
 - `dot_config/omarchy/plugins/ap.proton-pass/` - custom bar-widget plugin that opens/focuses the Proton Pass app.
 - `docs/` - machine-agnostic runbooks kept in the repo but not applied. `docs/proton-pass-ssh-agent-setup.md` is the interactive guide for wiring `ssh` to the Proton Pass CLI SSH agent.

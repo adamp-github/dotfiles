@@ -13,7 +13,7 @@ profiles:
       name: adamp-github
       email: 78767726+adamp-github@users.noreply.github.com
     hypr:
-      gdkScale: 1
+      monitorScale: auto
     bar:
       power: false
     packages:
@@ -25,7 +25,7 @@ profiles:
       name: adamp-github
       email: 78767726+adamp-github@users.noreply.github.com
     hypr:
-      gdkScale: 2
+      monitorScale: 1.25
     bar:
       power: true
     packages:

@@ -23,6 +23,7 @@ override, run `chezmoi edit-config` and change `profile`.
 - `.chezmoidata/profiles.yaml` - all per-machine values (git identity, scale, package flags, bar widgets).
 - `.chezmoiignore` - keeps Linux-only files off non-Linux machines; keeps the README and `docs/` out of `$HOME`.
 - `.chezmoiscripts/run_onchange_install-packages.sh.tmpl` - package list; profile-gated blocks.
+- `.chezmoiscripts/run_librewolf-proton-pass.sh` - runs on every apply; merges the Proton Pass extension into LibreWolf's system `policies.json` (uses sudo only when the entry is missing).
 - `dot_config/git/config.tmpl` - git identity and credential helper from the profile.
 - `dot_config/git/hooks/` - global SAST hooks, wired up by `core.hooksPath`.
 - `dot_config/hypr/monitors.lua.tmpl` - uses the profile's Hyprland monitor scale (GDK_SCALE left to Omarchy).
